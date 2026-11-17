@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+.swiper {
+  --swiper-navigation-color: #000; /* Цвет стрелок (белый) */
+  --swiper-navigation-size: 22px;     /* Размер стрелок (по умолчанию 44px) */
+}

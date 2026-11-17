@@ -36,7 +36,7 @@ export default function Header() {
                 <div className="w-[60px] hidden md:block"></div>
             </div>
 
-            <div className="w-full flex flex-col items-center justify-center pt-8 pb-6">
+            <div className="w-full flex flex-col items-center justify-center pt-8">
                 <Link href="/" className="text-4xl font-serif tracking-normal text-stone-900 hover:opacity-80 transition">
                 Юлия Каспарова
                 </Link>

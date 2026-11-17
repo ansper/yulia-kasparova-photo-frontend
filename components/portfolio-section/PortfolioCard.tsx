@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 interface PortfolioCardProps {
@@ -16,11 +17,15 @@ export default function PortfolioCard({
     return (
         <div>
             <div className="flex flex-col text-center h-full">
-                <img
-                    src={imageSrc}
-                    alt={title}
-                    className="w-full h-[450px] object-cover mb-6"
-                />
+                <div className="relative w-full h-[450px] mb-6 overflow-hidden">
+                    <Image
+                        src={imageSrc}
+                        alt={title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                    />
+                </div>
                 <h3 className="text-2xl italic mb-3">{title}</h3>
                 <p className="text-sm text-gray-600 mb-4 max-w-xs">{description}</p>
             </div>
