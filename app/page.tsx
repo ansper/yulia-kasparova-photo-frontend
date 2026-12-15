@@ -1,6 +1,7 @@
 import FAQSection from "@/components/FAQ-section";
 import FeedBack from "@/components/FeedBack";
 import PortfolioSection from "@/components/portfolio-section";
+import ReviewSection from "@/components/review-section";
 import Slider from "@/components/Slider";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       <PortfolioSection />
       <FAQSection />
       <FeedBack />
+      <ReviewSection />
     </main>
   );
 }
