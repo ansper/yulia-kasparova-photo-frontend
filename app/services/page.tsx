@@ -1,4 +1,6 @@
 import Image from "next/image";
+import FeedBack from "@/components/FeedBack";
+
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -214,6 +216,49 @@ export default function ServicesPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Баннер с фиксированным фоном во всю ширину экрана (параллакс при скролле) */}
+      <div
+        className="w-full h-[400px] md:h-[520px] lg:h-[600px] bg-fixed bg-center bg-cover mt-20 md:mt-28"
+        style={{ backgroundImage: "url('/images/hands.jpg')" }}
+      />
+
+      {/* Дополнительная и важная информация */}
+      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-20 text-left">
+          {/* Дополнительно */}
+          <div>
+            <h3 className="font-serif text-2xl text-[#9E8470] mb-4">
+              Дополнительно
+            </h3>
+            <p className="text-xs md:text-sm font-light text-stone-700 leading-relaxed">
+              Дополнительно вы можете заказать фотокнигу
+            </p>
+          </div>
+
+          {/* Важная информация */}
+          <div>
+            <h3 className="font-serif text-2xl text-[#9E8470] mb-4">
+              Важная информация
+            </h3>
+            <p className="text-xs md:text-sm font-normal text-stone-800 mb-3">
+              Прочитайте информацию перед бронированием съемки
+            </p>
+            <div className="space-y-1.5 text-xs md:text-sm font-light text-stone-700 leading-relaxed">
+              <p>Срок обработки фотографий — до 2-х недель.</p>
+              <p>Оплата производится в полном объеме в день съемки.</p>
+              <p>
+                Конфиденциальность съемки обсуждается на этапе разработки съемки
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Форма обратной связи */}
+      <div className="border-t border-stone-200/70 w-full px-6">
+        <FeedBack />
       </div>
     </main>
   );
