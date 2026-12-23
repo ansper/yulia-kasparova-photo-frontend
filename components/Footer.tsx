@@ -9,7 +9,7 @@ export default function Footer() {
                 {/* Соцсети и быстрая связь */}
                 <div className="flex gap-6 text-sm text-gray-600">
                 <a
-                    href="https://t.me"
+                    href="https://t.me/yulchanskiiiy"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-black transition-colors"

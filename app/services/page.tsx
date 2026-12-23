@@ -29,7 +29,7 @@ const servicePackages: ServicePackage[] = [
       "хранение фото на вашем личном сайте 3 месяца",
     ],
     price: "5.000 рублей",
-    orderUrl: "https://t.me/yulia_kasparova",
+    orderUrl: "https://t.me/yulchanskiiiy",
   },
   {
     id: "medium",
@@ -43,7 +43,7 @@ const servicePackages: ServicePackage[] = [
       "хранение фото на вашем личном сайте 6 месяцев",
     ],
     price: "6.500 рублей|час",
-    orderUrl: "https://t.me/yulia_kasparova",
+    orderUrl: "https://t.me/yulchanskiiiy",
   },
   {
     id: "large",
@@ -57,7 +57,7 @@ const servicePackages: ServicePackage[] = [
       "хранение фото на вашем личном сайте 1.5 года",
     ],
     price: "10.000 рублей|час",
-    orderUrl: "https://t.me/yulia_kasparova",
+    orderUrl: "https://t.me/yulchanskiiiy",
   },
 ];
 
@@ -198,7 +198,7 @@ export default function ServicesPage() {
               {/* Кнопка заказа */}
               <div>
                 <a
-                  href="https://t.me/yulia_kasparova"
+                  href="https://t.me/yulchanskiiiy"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-[#9E8470] hover:bg-[#8A725F] text-white text-[11px] tracking-widest uppercase px-7 py-3 rounded-full transition-colors"

@@ -1,21 +1,23 @@
 import Image from "next/image";
-
-export interface Review {
-  id: string | number;
-  authorName: string;
-  avatarUrl?: string;
-  socialLink?: {
-    url: string;
-    label?: string;
-  };
-  text: string;
-}
+import type { Review } from "./reviews";
 
 interface ReviewCardProps {
   review: Review;
+  // "large" — аватар во всю ширину колонки (страница отзывов), "default" — фиксированный (главная)
+  size?: "default" | "large";
 }
 
-export default function ReviewCard({ review }: ReviewCardProps) {
+const avatarSizeClasses = {
+  default: "mb-6 h-36 w-36",
+  large: "mb-6 aspect-square w-full max-w-[260px]",
+};
+
+const letterSizeClasses = {
+  default: "text-3xl",
+  large: "text-6xl",
+};
+
+export default function ReviewCard({ review, size = "default" }: ReviewCardProps) {
   const { authorName, avatarUrl, socialLink, text } = review;
 
   // Извлекаем первую букву имени для дефолтного аватара
@@ -24,17 +26,21 @@ export default function ReviewCard({ review }: ReviewCardProps) {
   return (
     <div className="flex flex-col items-center text-center">
       {/* Аватар */}
-      <div className="relative mb-6 h-36 w-36 overflow-hidden rounded-full border border-stone-200/50 shadow-xs">
+      <div
+        className={`relative overflow-hidden rounded-full border border-stone-200/50 shadow-xs ${avatarSizeClasses[size]}`}
+      >
         {avatarUrl ? (
           <Image
             src={avatarUrl}
             alt={authorName}
             fill
-            sizes="144px"
+            sizes={size === "large" ? "260px" : "144px"}
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-white text-3xl font-light text-stone-400">
+          <div
+            className={`flex h-full w-full items-center justify-center bg-stone-100 font-light text-stone-400 ${letterSizeClasses[size]}`}
+          >
             {initialLetter}
           </div>
         )}
