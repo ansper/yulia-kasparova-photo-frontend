@@ -12,17 +12,26 @@ const logoSubtitleFont = Manrope({
   weight: ["400", "500"],
 });
 
-export default function BlockLogo() {
+interface BlockLogoProps {
+  // "light" — белая версия для тёмного фона (hero-блок)
+  variant?: "dark" | "light";
+}
+
+export default function BlockLogo({ variant = "dark" }: BlockLogoProps) {
+  const titleColor = variant === "light" ? "text-white" : "text-stone-900";
+  const subtitleColor =
+    variant === "light" ? "text-white/85" : "text-stone-600";
+
   return (
     <div className="w-full flex flex-col items-center justify-center py-10">
       <Link
         href="/"
-        className={`${logoTitleFont.className} text-4xl md:text-5xl font-bold italic tracking-tight text-stone-900 hover:opacity-80 transition`}
+        className={`${logoTitleFont.className} text-4xl md:text-5xl font-bold italic tracking-tight ${titleColor} hover:opacity-80 transition`}
       >
         Юлия Каспарова
       </Link>
       <span
-        className={`${logoSubtitleFont.className} text-[11px] tracking-[0.25em] font-medium text-stone-600 uppercase mt-1.5`}
+        className={`${logoSubtitleFont.className} text-[11px] tracking-[0.25em] font-medium ${subtitleColor} uppercase mt-1.5`}
       >
         Снимаю с любовью
       </span>

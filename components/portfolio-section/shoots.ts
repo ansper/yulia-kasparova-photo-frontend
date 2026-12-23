@@ -16,10 +16,21 @@ export interface Shoot {
   photos?: ShootPhoto[];
 }
 
+export interface PortfolioHeroCta {
+  label: string;
+  url: string;
+}
+
 export interface PortfolioCategory {
   slug: PortfolioCategorySlug;
   title: string;
   description: string;
+  // Фон полноэкранного hero-блока в начале страницы категории
+  heroImageSrc?: string;
+  // Кнопка в hero-блоке (ведёт в Telegram)
+  heroCta?: PortfolioHeroCta;
+  // Коллаж на странице категории: если hero задан, выводится под ним вместо сетки съёмок
+  photos?: ShootPhoto[];
   shoots: Shoot[];
 }
 
@@ -53,7 +64,14 @@ export const portfolioCategories: PortfolioCategory[] = [
     title: "Свадебные съемки",
     description:
       "Свадебные фотосессии в Санкт-Петербурге: камерные свадьбы и съёмка свадебного дня.",
-    // Свадебные съёмки добавим позже
+    heroImageSrc: "/images/faq-bride.jpg",
+    heroCta: {
+      label: "Узнать свободна ли моя дата",
+      url: "https://t.me/yulchanskiiiy",
+    },
+    // Фото коллажа добавим позже — пока показываются заглушки
+    photos: [],
+    // Свадебные съёмки отдельными карточками добавим позже
     shoots: [],
   },
 ];
@@ -64,4 +82,13 @@ export function getPortfolioCategory(slug: string): PortfolioCategory | undefine
 
 export function getShoot(category: PortfolioCategory, shootId: string): Shoot | undefined {
   return category.shoots.find((shoot) => shoot.id === shootId);
+}
+
+// Маршруты категорий с hero-блоком: шапка накладывается на фото, логотип рендерится в hero
+export function isImmersivePortfolioPath(pathname: string): boolean {
+  return portfolioCategories.some(
+    (category) =>
+      Boolean(category.heroImageSrc) &&
+      pathname === `/portfolio/${category.slug}`,
+  );
 }

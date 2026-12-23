@@ -1,7 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import CategoryHero, {
+  CATEGORY_PHOTOS_ANCHOR_ID,
+} from "@/components/portfolio-section/CategoryHero";
 import ShootCard from "@/components/portfolio-section/ShootCard";
+import ShootCollage from "@/components/portfolio-section/ShootCollage";
 import {
   getPortfolioCategory,
   portfolioCategories,
@@ -33,7 +37,7 @@ export default function PortfolioCategoryPage({
   params,
 }: PageProps<"/portfolio/[category]">) {
   return (
-    <main className="w-full bg-white py-12 md:py-16">
+    <main className="w-full bg-white">
       <Suspense
         fallback={<div className="mx-auto min-h-[60vh] w-full max-w-6xl px-6" />}
       >
@@ -53,8 +57,36 @@ async function PortfolioCategoryContent({
     notFound();
   }
 
+  const heroCta = currentCategory.heroCta;
+
+  // Категория с hero-блоком (свадьбы): фото во весь экран с кнопкой, ниже — коллаж
+  if (currentCategory.heroImageSrc && heroCta) {
+    return (
+      <>
+        <h1 className="sr-only">{currentCategory.title}</h1>
+
+        <CategoryHero
+          imageSrc={currentCategory.heroImageSrc}
+          title={currentCategory.title}
+          cta={heroCta}
+        />
+
+        <section
+          id={CATEGORY_PHOTOS_ANCHOR_ID}
+          aria-label={`Фотографии: ${currentCategory.title}`}
+          className="mx-auto w-full max-w-4xl px-6 py-12 md:py-16"
+        >
+          <ShootCollage
+            photos={currentCategory.photos ?? []}
+            title={currentCategory.title}
+          />
+        </section>
+      </>
+    );
+  }
+
   return (
-    <div className="mx-auto w-full max-w-6xl px-6">
+    <div className="mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
       {/* Заголовок скрыт: на макете страница состоит только из сетки карточек */}
       <h1 className="sr-only">{currentCategory.title}</h1>
 

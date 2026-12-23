@@ -2,9 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isImmersivePortfolioPath } from "@/components/portfolio-section/shoots";
 
 export default function Header() {
   const pathname = usePathname();
+  // На страницах категорий с hero-блоком шапка прозрачная и накладывается на фото
+  const immersive = isImmersivePortfolioPath(pathname);
+
+  const navLinkClasses = (href: string) =>
+    `transition-colors ${
+      pathname === href
+        ? immersive
+          ? "text-white/60 cursor-default"
+          : "text-stone-400 cursor-default"
+        : immersive
+          ? "text-white hover:text-white/70"
+          : "text-stone-800 hover:text-black"
+    }`;
+
+  const separatorClasses = `font-extralight select-none ${
+    immersive ? "text-white/40" : "text-stone-300"
+  }`;
 
   const navItems = [
     { label: "Главная", href: "/" },
@@ -12,58 +30,79 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-xs">
-      <div className="relative mx-auto flex w-full max-w-7xl items-center px-6 py-4 border-b border-stone-200/60 text-[11px] tracking-[0.18em] uppercase font-light">
+    <header
+      className={
+        immersive
+          ? "absolute top-0 left-0 z-50 w-full bg-transparent"
+          : "sticky top-0 z-50 w-full bg-white/95 backdrop-blur-xs"
+      }
+    >
+      <div
+        className={`relative mx-auto flex w-full max-w-7xl items-center px-6 py-4 border-b text-[11px] tracking-[0.18em] uppercase font-light ${
+          immersive ? "border-white/25" : "border-stone-200/60"
+        }`}
+      >
         {/* Соцсети слева */}
-        <div className="flex items-center gap-5 text-stone-600">
-          <a href="#" className="hover:text-black transition-colors">
+        <div
+          className={`flex items-center gap-5 ${
+            immersive ? "text-white/85" : "text-stone-600"
+          }`}
+        >
+          <a
+            href="#"
+            className={`transition-colors ${
+              immersive ? "hover:text-white" : "hover:text-black"
+            }`}
+          >
             WA
           </a>
-          <a href="#" className="hover:text-black transition-colors">
+          <a
+            href="#"
+            className={`transition-colors ${
+              immersive ? "hover:text-white" : "hover:text-black"
+            }`}
+          >
             TG
           </a>
-          <a href="#" className="hover:text-black transition-colors">
+          <a
+            href="#"
+            className={`transition-colors ${
+              immersive ? "hover:text-white" : "hover:text-black"
+            }`}
+          >
             IG
           </a>
         </div>
 
         {/* Навигация строго по центру */}
         <nav className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-6">
-          <Link
-            href="/"
-            className={`transition-colors ${
-              pathname === "/"
-                ? "text-stone-400 cursor-default"
-                : "text-stone-800 hover:text-black"
-            }`}
-          >
+          <Link href="/" className={navLinkClasses("/")}>
             Главная
           </Link>
-          <span className="text-stone-300 font-extralight select-none">|</span>
+          <span className={separatorClasses}>|</span>
 
-          <Link
-            href="/about"
-            className={`transition-colors ${
-              pathname === "/about"
-                ? "text-stone-400 cursor-default"
-                : "text-stone-800 hover:text-black"
-            }`}
-          >
+          <Link href="/about" className={navLinkClasses("/about")}>
             Обо мне
           </Link>
-          <span className="text-stone-300 font-extralight select-none">|</span>
+          <span className={separatorClasses}>|</span>
 
           <div className="relative group py-1">
             <span
               className={`flex items-center gap-1.5 transition-colors cursor-pointer ${
                 pathname.startsWith("/portfolio")
-                  ? "text-stone-400"
-                  : "text-stone-800 group-hover:text-black"
+                  ? immersive
+                    ? "text-white/60"
+                    : "text-stone-400"
+                  : immersive
+                    ? "text-white group-hover:text-white/70"
+                    : "text-stone-800 group-hover:text-black"
               }`}
             >
               Портфолио
               <svg
-                className="w-2.5 h-2.5 text-stone-700 transition-transform duration-300 group-hover:rotate-180"
+                className={`w-2.5 h-2.5 transition-transform duration-300 group-hover:rotate-180 ${
+                  immersive ? "text-white" : "text-stone-700"
+                }`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -101,28 +140,14 @@ export default function Header() {
               </div>
             </div>
           </div>
-          <span className="text-stone-300 font-extralight select-none">|</span>
+          <span className={separatorClasses}>|</span>
 
-          <Link
-            href="/services"
-            className={`transition-colors ${
-              pathname === "/services"
-                ? "text-stone-400 cursor-default"
-                : "text-stone-800 hover:text-black"
-            }`}
-          >
+          <Link href="/services" className={navLinkClasses("/services")}>
             Услуги
           </Link>
-          <span className="text-stone-300 font-extralight select-none">|</span>
+          <span className={separatorClasses}>|</span>
 
-          <Link
-            href="/reviews"
-            className={`transition-colors ${
-              pathname === "/reviews"
-                ? "text-stone-400 cursor-default"
-                : "text-stone-800 hover:text-black"
-            }`}
-          >
+          <Link href="/reviews" className={navLinkClasses("/reviews")}>
             Отзывы
           </Link>
         </nav>
